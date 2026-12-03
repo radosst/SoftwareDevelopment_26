@@ -4,17 +4,15 @@ using System.Data;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace github_zadacha
 {
-    internal class TodoItem
+    public class TodoItem
     {
         private string title;
-        private DateTime dueDate;
         private bool isCompleted;
-        private int nextId;
-        private DataSetDateTime dueDate1;
 
         public int Id { get; private set; }
         public string Title
@@ -25,27 +23,15 @@ namespace github_zadacha
             }
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
-                    throw new ArgumentException("Заглавието е задължително");
+                if (string.IsNullOrWhiteSpace(value) || value.Trim().Length < 3)
+                    throw new ArgumentException("Заглавието е задължително и трябва да е повече от 2 символа");
 
                 title = value;
             }
         }
         public string Description { get; set; }
-        public DateTime DueDate
-        {
-            get
-            {
-                return dueDate;
-            }
-            set
-            {
-                if (value < DateTime.Today)
-                    throw new ArgumentException("Крайната дата не трябва да е в миналото");
+        public DateTime DueDate { get; set; }
 
-                dueDate = value;
-            }
-        }
         public bool IsCompleted
         {
             get
@@ -54,11 +40,13 @@ namespace github_zadacha
             }
             private set
             {
-                isCompleted = value;
+                isCompleted = value; 
             }
         }
 
-        public TodoItem(int id, string title, string description, DateTime dueDate)
+        [JsonConstructor]
+        public TodoItem(int id, string title,
+            string description, DateTime dueDate, bool isCompleted)
         {
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
@@ -67,16 +55,24 @@ namespace github_zadacha
             Title = title;
             Description = description;
             DueDate = dueDate;
-            IsCompleted = false;
+            IsCompleted = isCompleted;
 
         }
 
-        public TodoItem(int nextId, string title, string description, DataSetDateTime dueDate1)
+        public TodoItem(int id, string title, string description, DateTime dueDate)
         {
-            this.nextId = nextId;
-            this.title = title;
+            if (id <= 0)
+                throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+
+            if (dueDate.Date < DateTime.Today)
+                throw new ArgumentException("Крайната дата не трябва да е в миналото");
+
+            Id = id;
+            Title = title; 
             Description = description;
-            this.dueDate1 = dueDate1;
+            DueDate = dueDate;
+            IsCompleted = false;
+
         }
 
         public void Completed()
@@ -96,3 +92,4 @@ namespace github_zadacha
         }
     }
 }
+
