@@ -27,7 +27,7 @@
             Console.WriteLine(guestFit4);
 
             //стъпка 4
-            //Извежда първото и второто ре зервиране на caravan1/caravan2
+            //Извежда първото и второто резервиране на caravan1
             bool FirstGuestReserve = caravan1.Reserve();
             Console.WriteLine($"=====First guest reserve:{FirstGuestReserve}=====");
             caravan1.PrintInfo();
