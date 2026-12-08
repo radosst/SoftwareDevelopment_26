@@ -27,5 +27,11 @@ namespace Caravans_For_Rent
         {
             return ($"ID:{id} | Model:{Model} | Minimal Guests:{minGuests} | Maximum Guests:{maxGuests} | Avaliable:{IsAvaliable} ");
         }
+
+        public void PrintInfo()
+        {
+            Console.WriteLine(ToString());
+           
+        }
     }
 }
