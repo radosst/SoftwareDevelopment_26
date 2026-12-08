@@ -8,12 +8,16 @@ namespace Caravans_For_Rent
 {
     internal class Caravan
     {
+        //Стъпка 1
+        //Създават се свойствата на класа
+
         int id;
         string Model;
         int minGuests;
         int maxGuests;
         bool IsAvaliable;
 
+        //Създава се конструктор с параметрите
         public Caravan(int id, string model, int minGuests, int maxGuests, bool isAvaliable)
         {
             this.id = id;
@@ -23,20 +27,46 @@ namespace Caravans_For_Rent
             IsAvaliable = isAvaliable;
         }
 
+        //Стойностите се запазват като структуриран текст
         public override string ToString()
         {
             return ($"ID:{id} | Model:{Model} | Minimal Guests:{minGuests} | Maximum Guests:{maxGuests} | Avaliable:{IsAvaliable} ");
         }
 
+        //Стъпка 2
+        //Създаваме метод PrintInfo() чрез който за извеждаме данните
         public void PrintInfo()
         {
             Console.WriteLine(ToString());
            
         }
 
+        //Стъпка 3
+        //Създаваме мекод,който проверява в какъв диапазон е стойността на guests и извежда True или False
         public bool CanAccommodate(int guests)
         {
             return (minGuests <= guests && guests <= maxGuests);
+        }
+
+        //Стъпка 4
+        //Методът резервира мястото ако то е свободно
+        public bool Reserve()
+        {
+            if (IsAvaliable)
+            {
+                IsAvaliable=false;
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        //Методът освобождава мястото и го прави отново достъпно за резервация
+        public void Release()
+        {
+            IsAvaliable=true;
         }
     }
 }
