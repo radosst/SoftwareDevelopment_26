@@ -33,5 +33,10 @@ namespace Caravans_For_Rent
             Console.WriteLine(ToString());
            
         }
+
+        public bool CanAccommodate(int guests)
+        {
+            return (minGuests <= guests && guests <= maxGuests);
+        }
     }
 }

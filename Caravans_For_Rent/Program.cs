@@ -9,6 +9,15 @@
             
             caravan1.PrintInfo();
             caravan2.PrintInfo();
+
+            bool guestFit1 = caravan1.CanAccommodate(2);
+            Console.WriteLine(guestFit1);
+            bool guestFit2 = caravan1.CanAccommodate(5);
+            Console.WriteLine(guestFit2);
+            bool guestFit3 = caravan1.CanAccommodate(1);
+            Console.WriteLine(guestFit3);
+            bool guestFit4 = caravan2.CanAccommodate(3);
+            Console.WriteLine(guestFit4);
         }
     }
 }
