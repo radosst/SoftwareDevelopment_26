@@ -168,6 +168,7 @@
 
             //Стъпка 7
             //Методът за създаване на нов лист ,в който да се пазят свободните каравани
+            Console.WriteLine();
             static List<Caravan>GetAvailableCaravans(List<Caravan>caravans)
             {
                 List<Caravan> availableCaravans = new List<Caravan>();
@@ -199,7 +200,15 @@
                     caravan.PrintInfo();
                 }
             }
-         
+
+            //ДОПЪЛНИТЕЛНИ ЗАДАЧИ
+
+            //Задача 1
+            //извиквам метода ChangeGuestsRange върху конкретен обект
+            Console.WriteLine();
+            bool rangeChanged = caravan1.ChangeGuestsRange(3, 6);
+            Console.WriteLine($"Промяна на диапазона на caravan1: {rangeChanged}");
+            caravan1.PrintInfo();
         }        
         
     }

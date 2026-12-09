@@ -79,5 +79,26 @@ namespace Caravans_For_Rent
             IsAvaliable=true;
         }
 
+        //ДОПЪЛНИТЕЛНИ ЗАДАЧИ
+
+        //Задача 1
+        //проверява дали диапазонът от гости е валиден (min > 0 и max >= min)
+        public static bool IsValidGuestsRange(int min, int max)
+        {
+            return min > 0 && max >= min;
+        }
+        //променя границите за гости на текущата каравана
+        public bool ChangeGuestsRange(int newMin, int newMax)
+        {
+            if (!IsValidGuestsRange(newMin, newMax))
+            {
+                return false;
+            }
+           
+            //При валиден диапазон обновявам границите на текущия обект
+            minGuests = newMin;
+            maxGuests = newMax;
+            return true;
+        }
     }
 }
