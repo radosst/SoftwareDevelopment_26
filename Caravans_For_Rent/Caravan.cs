@@ -11,7 +11,7 @@ namespace Caravans_For_Rent
         //Стъпка 1
         //Създават се свойствата на класа
 
-        int id;
+        public int Id { get; set;  }
         string Model;
         int minGuests;
         int maxGuests;
@@ -20,7 +20,7 @@ namespace Caravans_For_Rent
         //Създава се конструктор с параметрите
         public Caravan(int id, string model, int minGuests, int maxGuests, bool isAvaliable)
         {
-            this.id = id;
+            this.Id = id;
             Model = model;
             this.minGuests = minGuests;
             this.maxGuests = maxGuests;
@@ -30,7 +30,7 @@ namespace Caravans_For_Rent
         //Стойностите се запазват като структуриран текст
         public override string ToString()
         {
-            return ($"ID:{id} | Model:{Model} | Minimal Guests:{minGuests} | Maximum Guests:{maxGuests} | Avaliable:{IsAvaliable} ");
+            return ($"ID:{Id} | Model:{Model} | Minimal Guests:{minGuests} | Maximum Guests:{maxGuests} | Avaliable:{IsAvaliable} ");
         }
 
         //Стъпка 2
@@ -68,5 +68,6 @@ namespace Caravans_For_Rent
         {
             IsAvaliable=true;
         }
+
     }
 }

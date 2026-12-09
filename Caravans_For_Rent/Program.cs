@@ -3,17 +3,22 @@
     internal class Program
     {
         static void Main(string[] args)
-        { 
+        {
+            Console.InputEncoding = System.Text.Encoding.UTF8;
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+
             //стъпка 1
             //добавят се нови каравани
-            Console.WriteLine("=====All caravans=====");
-            Caravan caravan1= new Caravan(1, "Family", 2, 5, true);
+            Console.WriteLine("=====Всички каравани=====");
+            Caravan caravan1 = new Caravan(1, "Family", 2, 5, true);
             Caravan caravan2 = new Caravan(2, "Mini", 1, 2, true);
-            
+            Caravan caravan3 = new Caravan(3, "Big", 5, 8, true); //добавяне на нова каравана
+
             //стъпка 2
             //Караваните се показват не чрез Console.WriteLine(caravan1); а чрез нов метод PrintInfo()
             caravan1.PrintInfo();
             caravan2.PrintInfo();
+            caravan3.PrintInfo();
 
             //стъпка 3
             //Извежда дали стойността на гостите е в правилния диапазон чрез True/False
@@ -29,21 +34,77 @@
             //стъпка 4
             //Извежда първото и второто резервиране на caravan1
             bool FirstGuestReserve = caravan1.Reserve();
-            Console.WriteLine($"=====First guest reserve:{FirstGuestReserve}=====");
+            Console.WriteLine($"=====Първа резервация:{FirstGuestReserve}=====");
             caravan1.PrintInfo();
             caravan2.PrintInfo();
             Console.WriteLine();
             bool SecondGuestReserve = caravan1.Reserve();
-            Console.WriteLine($"====Second guest reserve:{SecondGuestReserve}=====");
+            Console.WriteLine($"====Втара резервация:{SecondGuestReserve}=====");
             caravan1.PrintInfo();
             caravan2.PrintInfo();
 
             //Извежда освободените каравани
             Console.WriteLine();
-            Console.WriteLine("=====Free caravans=====");
+            Console.WriteLine("=====Свободни каравани=====");
             caravan1.Release();
             caravan1.PrintInfo();
             caravan2.PrintInfo();
+            Console.WriteLine();
+
+            //Стъпка 5
+            //Довавяне на лист в който да се запазва информацията за караваните
+            List<Caravan> caravans = new List<Caravan> { caravan1, caravan2, caravan3 };
+
+            int searchedId = 1;
+            Caravan? found = FindById(caravans, searchedId);
+
+            // Проверка със съществуващо Id 
+            if (found == null)
+            {
+                Console.WriteLine("Няма каравана с такова Id");
+            }
+            else
+            {
+                found.PrintInfo();
+                bool reserved = found.Reserve();
+                Console.WriteLine($"Резервирана успешно: {reserved}");
+                found.PrintInfo();
+
+                // Проверка, че found и caravan1 сочат към един и същ обект
+                Console.WriteLine("Проверка на caravan1 след промяната:");
+                caravan1.PrintInfo();
+            }
+
+            Console.WriteLine();
+
+            // Проверка с несъществуващо Id (например 99)
+            Caravan? notFound = FindById(caravans, 99);
+            if (notFound == null)
+            {
+                Console.WriteLine("Няма каравана с такова Id");
+            }
+            else
+            {
+                notFound.PrintInfo();
+                notFound.Reserve();
+                notFound.PrintInfo();
+            }
+
+            //създавам метод който да обхожда караваните и да търси съвпадение по Id
+            static Caravan? FindById(List<Caravan> caravans, int id)
+            {
+                foreach (Caravan caravan in caravans)
+                {
+                    if(caravan.Id==id)
+                    {
+                        return caravan;
+                    }
+                      
+                }
+                return null;
+            }
         }
+        
+        
     }
 }
