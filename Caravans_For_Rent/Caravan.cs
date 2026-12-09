@@ -12,10 +12,10 @@ namespace Caravans_For_Rent
         //Създават се свойствата на класа
 
         public int Id { get; set;  }
-        string Model;
-        int minGuests;
-        int maxGuests;
-        bool IsAvaliable;
+        string Model { get; set; }
+        int minGuests { get; set; }
+        int maxGuests { get; set; }
+        public bool IsAvaliable { get; set; }
 
         //Създава се конструктор с параметрите
         public Caravan(int id, string model, int minGuests, int maxGuests, bool isAvaliable)

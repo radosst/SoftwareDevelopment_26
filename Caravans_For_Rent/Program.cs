@@ -56,7 +56,7 @@
             Console.WriteLine();
 
             //Стъпка 5
-            //Довавяне на лист в който да се запазва информацията за караваните
+            //Довавяне на лист ,в който да се запазва информацията за караваните
             List<Caravan> caravans = new List<Caravan> { caravan1, caravan2, caravan3 };
 
             int searchedId = 1;
@@ -152,6 +152,41 @@
                     }
                 }
             }
+
+            //Стъпка 7
+            //Методът за създаване на нов лист ,в който да се пазят свободните каравани
+            static List<Caravan>GetAvailableCaravans(List<Caravan>caravans)
+            {
+                List<Caravan> availableCaravans = new List<Caravan>();
+
+                foreach (Caravan caravan in caravans)
+                {
+                    if (caravan.IsAvaliable)
+                    {
+                        availableCaravans.Add(caravan);
+                    }
+                }
+
+                return availableCaravans;
+            }
+
+            List<Caravan> availableCaravans = GetAvailableCaravans(caravans);
+            //Проверката дали има свободни каравани ,ако няма изписва "Няма свободни каравани."
+            //ако има PrintInfo()
+            if (availableCaravans.Count == 0)
+            {
+                Console.WriteLine("Няма свободни каравани.");
+            }
+            else
+            {
+                Console.WriteLine("Свободни каравани:");
+                foreach (Caravan caravan in availableCaravans)
+                {
+                    caravan.PrintInfo();
+                }
+            }
+
+
         }        
         
     }
