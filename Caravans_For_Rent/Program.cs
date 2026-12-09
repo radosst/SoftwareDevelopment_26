@@ -26,10 +26,14 @@
             Console.WriteLine(guestFit1);
             bool guestFit2 = caravan1.CanAccommodate(5);
             Console.WriteLine(guestFit2);
-            bool guestFit3 = caravan1.CanAccommodate(1);
+            bool guestFit3 = caravan2.CanAccommodate(1);
             Console.WriteLine(guestFit3);
             bool guestFit4 = caravan2.CanAccommodate(3);
             Console.WriteLine(guestFit4);
+            bool guestFit5 = caravan3.CanAccommodate(5);
+            Console.WriteLine(guestFit5);
+            bool guestFit6 = caravan3.CanAccommodate(8);
+            Console.WriteLine(guestFit6);
 
             //стъпка 4
             //Извежда първото и второто резервиране на caravan1
@@ -103,8 +107,52 @@
                 }
                 return null;
             }
-        }
-        
+
+            //Стъпка 6
+            //Търсене чрез Id с проверки дали Id-то е валидно   
+            Console.Write("Въведи Id на каравана: ");
+            string? enterId = Console.ReadLine();
+
+            if (!int.TryParse(enterId, out int id))
+            {
+                Console.WriteLine("Невалиден формат");
+            }
+            else if (id <= 0)
+            {
+                Console.WriteLine("Id трябва да е положително");
+            }
+            else
+            {
+                Caravan? foundById = FindById(caravans, id);
+
+                if (foundById == null)
+                {
+                    Console.WriteLine("Няма каравана с такова Id");
+                }
+                else
+                {
+                    //проверка за местата в караваната с проверки дали въведените стойности за места са валидни
+                    foundById.PrintInfo();
+
+                    Console.Write("Въведи брой гости: ");
+                    string? enterGuests = Console.ReadLine();
+
+                    if (!int.TryParse(enterGuests, out int guests))
+                    {
+                        Console.WriteLine("Невалиден формат");
+                    }
+                    else if (guests <= 0)
+                    {
+                        Console.WriteLine("Броят гости трябва да е положително число");
+                    }
+                    else
+                    {
+                        bool canFit = foundById.CanAccommodate(guests);
+                        Console.WriteLine($"Може ли да побере {guests} гости: {canFit}");
+                    }
+                }
+            }
+        }        
         
     }
 }

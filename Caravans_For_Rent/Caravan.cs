@@ -45,7 +45,7 @@ namespace Caravans_For_Rent
         //Създаваме мекод,който проверява в какъв диапазон е стойността на guests и извежда True или False
         public bool CanAccommodate(int guests)
         {
-            return (minGuests <= guests && guests <= maxGuests);
+            return guests>=minGuests && guests <= maxGuests;
         }
 
         //Стъпка 4
