@@ -109,7 +109,8 @@
             }
 
             //Стъпка 6
-            //Търсене чрез Id с проверки дали Id-то е валидно   
+            //Търсене чрез Id с проверки дали Id-то е валидно
+            Console.WriteLine();
             Console.Write("Въведи Id на каравана: ");
             string? enterId = Console.ReadLine();
 
@@ -209,6 +210,52 @@
             bool rangeChanged = caravan1.ChangeGuestsRange(3, 6);
             Console.WriteLine($"Промяна на диапазона на caravan1: {rangeChanged}");
             caravan1.PrintInfo();
+            Console.WriteLine();
+
+            //Задача 2
+
+            static List<Caravan> SearchByModel(List<Caravan> caravans, string searchedText)
+            {
+                //Създавам нов празен списък за резултатите
+                List<Caravan> matches = new List<Caravan>();
+
+                //Ако търсеният текст е празен, само интервали или null, връщам празния списък
+                if (string.IsNullOrWhiteSpace(searchedText))
+                {
+                    return matches;
+                }
+
+                string normalizedSearch = searchedText.Trim().ToLower();
+
+                //Обхождам всички каравани
+                foreach (Caravan caravan in caravans)
+                {
+                    //Проверявам дали Model съдържа търсения текст
+                    if (caravan.Model != null && caravan.Model.ToLower().Contains(normalizedSearch))
+                    {
+                        matches.Add(caravan);
+                    }
+                }
+                return matches;
+            }
+
+            //търсене по част от модела
+            Console.Write("\nВъведи текст за търсене по модел: ");
+            string? searchInput = Console.ReadLine();
+
+            List<Caravan> foundByModel = SearchByModel(caravans, searchInput ?? string.Empty);
+
+            if (foundByModel.Count == 0)
+            {
+                Console.WriteLine("Няма намерени каравани");
+            }
+            else
+            {
+                foreach (Caravan caravan in foundByModel)
+                {
+                    caravan.PrintInfo();
+                }
+            }
         }        
         
     }
