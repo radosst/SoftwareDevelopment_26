@@ -18,5 +18,18 @@ namespace OrderItem_Homework
             this.Quantity= quantity;
             this.Price= price;
         }
+       
+        // При невалидни стойности връща false и не променя нищо
+        public bool Change(int newQuantity, decimal newPrice)
+        {
+            if (newQuantity <= 0 || newPrice <= 0)
+            {
+                return false;
+            }
+
+            Quantity = newQuantity;
+            Price = newPrice;
+            return true;
+        }
     }
 }
