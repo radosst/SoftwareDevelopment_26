@@ -31,5 +31,11 @@ namespace OrderItem_Homework
             Price = newPrice;
             return true;
         }
+
+        // Връща общата сума за обекта
+        public decimal GetTotal()
+        {
+            return Quantity * Price;
+        }
     }
 }
