@@ -28,7 +28,7 @@
             Console.WriteLine(guestFit2);
             bool guestFit3 = caravan2.CanAccommodate(1);
             Console.WriteLine(guestFit3);
-            bool guestFit4 = caravan2.CanAccommodate(3);
+            bool guestFit4 = caravan2.CanAccommodate(2);
             Console.WriteLine(guestFit4);
             bool guestFit5 = caravan3.CanAccommodate(5);
             Console.WriteLine(guestFit5);
@@ -149,6 +149,19 @@
                     {
                         bool canFit = foundById.CanAccommodate(guests);
                         Console.WriteLine($"Може ли да побере {guests} гости: {canFit}");
+
+                        //Стъпка 8
+                        //След проверка ,че караваната е подходяща караваната става резервирана(False) и вече не е в листа със свободни каравани
+                        if (foundById.CanAccommodate(guests))
+                        {
+                            Console.WriteLine("Караваната е подходяща за броя гости.");
+                            bool reserved = foundById.Reserve();
+                            Console.WriteLine(reserved ? "Резервацията е успешна!" : "Караваната вече е резервирана.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Караваната не е подходяща за този брой гости.");
+                        }
                     }
                 }
             }
@@ -170,6 +183,7 @@
                 return availableCaravans;
             }
 
+          
             List<Caravan> availableCaravans = GetAvailableCaravans(caravans);
             //Проверката дали има свободни каравани ,ако няма изписва "Няма свободни каравани."
             //ако има PrintInfo()
@@ -185,8 +199,7 @@
                     caravan.PrintInfo();
                 }
             }
-
-
+         
         }        
         
     }

@@ -12,14 +12,24 @@ namespace Caravans_For_Rent
         //Създават се свойствата на класа
 
         public int Id { get; set;  }
-        string Model { get; set; }
-        int minGuests { get; set; }
-        int maxGuests { get; set; }
+        public string Model { get; set; }
+        public int minGuests { get; set; }
+        public int maxGuests { get; set; }
         public bool IsAvaliable { get; set; }
 
         //Създава се конструктор с параметрите
         public Caravan(int id, string model, int minGuests, int maxGuests, bool isAvaliable)
         {
+            if (minGuests <= 0)
+            {
+                throw new ArgumentException("Минималният брой гости трябва да е положително число.", nameof(minGuests));
+            }
+
+            if (maxGuests < minGuests)
+            {
+                throw new ArgumentException("Максималният брой гости не може да е по-малък от минималния.", nameof(maxGuests));
+            }
+
             this.Id = id;
             Model = model;
             this.minGuests = minGuests;
