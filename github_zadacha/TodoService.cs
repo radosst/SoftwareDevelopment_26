@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace github_zadacha
 { 
-    internal class TodoService
+    public class TodoService
     {
         private readonly TodoStorage storage;
         private readonly FileStorage fileStorage;

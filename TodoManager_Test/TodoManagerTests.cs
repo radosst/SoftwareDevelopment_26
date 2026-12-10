@@ -5,20 +5,45 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using github_zadacha;
 
 namespace TodoManager_Test
 {
     [TestFixture]
     public class TodoManagerTests
     {
-
+        private TodoItem todo;
 
         [SetUp]
         public void SetUp()
         {
-
+            todo = new TodoItem(1, "Учебна задача","", DateTime.Today);
         }
+
+        [TestCase("")]
+        [TestCase(" ")]
+        [TestCase("A")]
+        [TestCase(" A ")]
+        [TestCase("Ab")]
+
+        public void Title_WhenInvalid_ThrowArgumentException(string title)
+        {
+            Assert.Throws<ArgumentException>(() => todo.Title = title);
+        }
+
+        [TestCase(-1)]
+        [TestCase(0)]
+        [TestCase(-10)]
+      
+        public void Id_WhenInvalid_ThrowArgumentException(int id)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(
+                () =>
+            {
+                new TodoItem(id, "Учебна задача", "", DateTime.Today);
+            }
+            );
+        }
+
 
         [Test]
         public void Test()

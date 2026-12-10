@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace github_zadacha
 {
-    internal class FileStorage
+    public class FileStorage
     {
         private readonly string path;
 
